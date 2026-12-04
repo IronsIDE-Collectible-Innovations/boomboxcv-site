@@ -27,4 +27,4 @@ To provide professional-grade analysis tools for high-value collectibles, ensuri
 
 ### Contact
 
-For more information, visit our [support page](/docs/support/contact/) or email support@boomvaultcv.com.
+For more information, visit our [support page](/docs/support/contact/) or email support@boomboxcv.com.
