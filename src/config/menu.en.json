@@ -1,0 +1,36 @@
+{
+  "main": [
+    {
+      "name": "Home",
+      "url": "/"
+    }
+  ],
+  "footer": {
+    "help_links": {
+      "title": "Legal Lab",
+      "links": [
+        {
+          "name": "Privacy Policy",
+          "url": "/privacy/"
+        },
+        {
+          "name": "Terms",
+          "url": "/terms/"
+        }
+      ]
+    },
+    "company": {
+      "title": "Resources",
+      "links": [
+        {
+          "name": "About Us",
+          "url": "/about/"
+        },
+        {
+          "name": "Support",
+          "url": "/support/"
+        }
+      ]
+    }
+  }
+}

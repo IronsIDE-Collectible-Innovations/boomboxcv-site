@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Approve connection | BooM!BoX CV</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b0b0f;color:#eee;display:flex;justify-content:center;padding:40px 16px;margin:0}
+main{max-width:420px;width:100%}
+input,button{width:100%;padding:12px;margin:6px 0;border-radius:8px;font-size:16px;box-sizing:border-box}
+input{background:#15151c;color:#eee;border:1px solid #333}
+button{cursor:pointer;background:#e8b400;color:#000;border:0;font-weight:600}
+button.deny{background:#2a2a33;color:#eee}
+.err{color:#ff7a7a}
+.muted{color:#999;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>BooM!BoX CV</h1>
+<p id="status" class="muted">Loading...</p>
+<form id="login" hidden>
+<p>Sign in with your BooM!BoX account to continue.</p>
+<input id="email" type="email" autocomplete="username" placeholder="Email" required>
+<input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+<button type="submit">Sign in</button>
+</form>
+<section id="consent" hidden>
+<p><strong id="client"></strong> is asking to connect to your BooM!BoX vault.</p>
+<p id="scopes" class="muted"></p>
+<p class="muted">Signed in as <span id="who"></span></p>
+<button id="approve">Approve</button>
+<button id="deny" class="deny">Deny</button>
+</section>
+<p id="error" class="err" hidden></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = "https://hiyblqafsdyhkmjmpnlb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_AdGSaUVRrUiaM1xw0nsLhA_e-gMcc_8";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const authId = new URLSearchParams(location.search).get("authorization_id");
+const $ = (id) => document.getElementById(id);
+function fail(msg) { $("error").textContent = msg; $("error").hidden = false; $("status").hidden = true; }
+async function showConsent() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) { $("status").hidden = true; $("login").hidden = false; return; }
+  const { data, error } = await sb.auth.oauth.getAuthorizationDetails(authId);
+  if (error || !data) return fail(error ? error.message : "Invalid authorization request.");
+  if (!("authorization_id" in data) && data.redirect_url) { location.href = data.redirect_url; return; }
+  $("client").textContent = (data.client && data.client.name) || "An app";
+  $("scopes").textContent = data.scope ? "Requested access: " + data.scope : "";
+  $("who").textContent = user.email || "";
+  $("status").hidden = true; $("login").hidden = true; $("consent").hidden = false;
+}
+$("login").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("error").hidden = true;
+  const { error } = await sb.auth.signInWithPassword({ email: $("email").value, password: $("password").value });
+  if (error) return fail(error.message);
+  showConsent().catch((e2) => fail(String(e2)));
+});
+async function decide(fn) {
+  const { data, error } = await sb.auth.oauth[fn](authId);
+  if (error) return fail(error.message);
+  location.href = data.redirect_url;
+}
+$("approve").addEventListener("click", () => decide("approveAuthorization"));
+$("deny").addEventListener("click", () => decide("denyAuthorization"));
+if (!authId) fail("Missing authorization_id."); else showConsent().catch((e) => fail(String(e)));
+</script>
+</body>
+</html>

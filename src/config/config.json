@@ -1,0 +1,27 @@
+{
+  "site": {
+    "title": "BooM!BoX CV",
+    "description": "AI Forensic Collectible Card Vault & Market Tracker",
+    "logo": "src/assets/Boombox_logo.png",
+    "logo_darkmode": "src/assets/Boombox_logo.png",
+    "logo_width": "160",
+    "logo_height": "40",
+    "logo_text": "BooM!BoX"
+  },
+  "settings": {
+    "search": true,
+    "theme_switcher": true
+  },
+  "params": {
+    "footer_contact": {
+      "enable": true,
+      "action": "/contact/"
+    },
+    "copyright": "© 2026 IronsIDE Collectible Innovations LLC. BooM!BoX CV."
+  },
+  "navigation_button": {
+  "enable": false,
+  "label": "Launch Lab",
+  "link": "/"
+}
+}

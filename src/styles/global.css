@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Hide leftover Starlight docs chrome on the splash/coming-soon page */
+starlight-menu-button button { display: none !important; }
